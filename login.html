@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE WESTIN JOSUN SEOUL - Sales SYS. | Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'gothamM';
+      src: url('https://josunhotel.com/static/home/font/gotham-medium.woff') format('woff');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'gothamL';
+      src: url('https://josunhotel.com/static/home/font/gotham-light.woff') format('woff');
+      font-display: swap;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #000000;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .top-logo {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-bottom: 32px;
+      color: #ffffff;
+    }
+    .top-logo-en {
+      font-family: 'gothamM', 'gothamL', 'Noto Sans KR', sans-serif;
+      font-size: 26px;
+      letter-spacing: 0.32em;
+      font-weight: 500;
+      color: #ffffff;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url('images/img_visual_swchosun.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.1;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .login-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 48px 44px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+    .brand {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .brand-en {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: #C9A96E;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0D1B34;
+      letterSpacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: rgba(0, 0, 0, 0.5);
+      letter-spacing: 0.04em;
+    }
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: #C9A96E;
+      margin: 14px auto 0;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.5);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #E8E3DB;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #0D1B34;
+      font-family: inherit;
+      background: #FAFAF8;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .form-input:focus {
+      border-color: #C9A96E;
+      background: #ffffff;
+    }
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(0, 0, 0, 0.55);
+      margin: 10px 0 22px;
+    }
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .forgot {
+      color: #C9A96E;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .forgot:hover {
+      text-decoration: underline;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 13px;
+      background: #0D1B34;
+      color: #C9A96E;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .login-btn:hover {
+      background: #1E3A6E;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 10px;
+      color: rgba(0, 0, 0, 0.35);
+      letter-spacing: 0.06em;
+    }
+    /* View toggle (login ↔ forgot password) */
+    .view { display: none; animation: fadeIn 0.35s ease-out; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-desc {
+      font-size: 12px; color: rgba(0,0,0,0.6); line-height: 1.6;
+      text-align: center; margin-bottom: 24px; padding: 14px 12px;
+      background: #FAFAF8; border-radius: 8px; border: 1px solid #F0EDE6;
+    }
+    .submit-btn {
+      width: 100%; padding: 13px; background: #0D1B34; color: #C9A96E;
+      border: none; border-radius: 8px; font-size: 14px; font-weight: 700;
+      letter-spacing: 0.04em; cursor: pointer; font-family: inherit;
+      transition: background 0.15s; margin-top: 6px;
+    }
+    .submit-btn:hover { background: #1E3A6E; }
+    .back-link {
+      display: block; text-align: center; margin-top: 18px;
+      font-size: 12px; color: #C9A96E; text-decoration: none; font-weight: 600;
+      background: none; border: none; cursor: pointer; font-family: inherit; width: 100%;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .alert {
+      display: none; margin-top: 16px; padding: 12px 14px;
+      border-radius: 8px; font-size: 12px; line-height: 1.5;
+    }
+    .alert.success { background: #E8F5EE; color: #1E7F4E; border: 1px solid #BFE3CD; }
+    .alert.error { background: #FBEAEA; color: #B43A3A; border: 1px solid #F1C9C9; }
+  </style>
+</head>
+<body>
+  <div class="top-logo">
+    <div class="top-logo-en">THE WESTIN JOSUN SEOUL</div>
+  </div>
+
+  <div class="login-card">
+    <!-- 로그인 뷰 -->
+    <div class="view active" id="loginView">
+      <div class="brand">
+        <div class="brand-en">THE WESTIN JOSUN SEOUL</div>
+        <div class="brand-title">Sales & CRM</div>
+        <div class="brand-sub">영업 관리 시스템</div>
+        <div class="divider"></div>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="userId">아이디</label>
+          <input type="text" id="userId" class="form-input" placeholder="아이디를 입력하세요" autocomplete="username" value="josun" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">비밀번호</label>
+          <input type="password" id="password" class="form-input" placeholder="비밀번호를 입력하세요" autocomplete="current-password" value="*********" />
+        </div>
+
+        <div class="options">
+          <label class="remember">
+            <input type="checkbox" id="remember" checked />
+            <span>로그인 상태 유지</span>
+          </label>
+          <a href="#" class="forgot" onclick="showForgot(event)">비밀번호 찾기</a>
+        </div>
+
+        <button type="submit" class="login-btn">로그인</button>
+      </form>
+    </div>
+
+    <!-- 비밀번호 찾기 뷰 -->
+    <div class="view" id="forgotView">
+      <div class="brand">
+        <div class="brand-en" style="letter-spacing:0.2em">PASSWORD RECOVERY</div>
+        <div class="brand-title">비밀번호 찾기</div>
+        <div class="brand-sub">등록된 이메일로 재설정 링크를 보내드립니다</div>
+        <div class="divider"></div>
+      </div>
+
+      <div class="page-desc">
+        가입 시 등록한 <strong>아이디</strong>와 <strong>이메일</strong>을 입력하시면<br />
+        비밀번호 재설정 안내를 이메일로 발송합니다.
+      </div>
+
+      <form id="resetForm" onsubmit="handleReset(event)">
+        <div class="form-group">
+          <label class="form-label" for="resetUserId">아이디</label>
+          <input type="text" id="resetUserId" class="form-input" placeholder="아이디를 입력하세요" autocomplete="username" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="resetEmail">이메일</label>
+          <input type="email" id="resetEmail" class="form-input" placeholder="example@josunhotel.com" autocomplete="email" required />
+        </div>
+
+        <button type="submit" class="submit-btn">재설정 링크 받기</button>
+
+        <div id="alert" class="alert"></div>
+      </form>
+
+      <button type="button" class="back-link" onclick="showLogin()">← 로그인 화면으로 돌아가기</button>
+    </div>
+
+    <a href="proposal.html" class="footer" style="color:#888; text-decoration:none; display:block; text-align:center; margin-top:32px;">© THE WESTIN JOSUN SEOUL · Sales SYS.</a>
+  </div>
+
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      window.location.href = 'index.html';
+    }
+    function showForgot(e) {
+      if (e) e.preventDefault();
+      document.getElementById('loginView').classList.remove('active');
+      document.getElementById('forgotView').classList.add('active');
+      var alertBox = document.getElementById('alert');
+      if (alertBox) { alertBox.style.display = 'none'; alertBox.className = 'alert'; }
+    }
+    function showLogin() {
+      document.getElementById('forgotView').classList.remove('active');
+      document.getElementById('loginView').classList.add('active');
+    }
+    function handleReset(e) {
+      e.preventDefault();
+      var userId = document.getElementById('resetUserId').value.trim();
+      var email = document.getElementById('resetEmail').value.trim();
+      var alertBox = document.getElementById('alert');
+      if (!userId || !email) {
+        alertBox.className = 'alert error';
+        alertBox.style.display = 'block';
+        alertBox.textContent = '아이디와 이메일을 모두 입력해 주세요.';
+        return;
+      }
+      alertBox.className = 'alert success';
+      alertBox.style.display = 'block';
+      alertBox.innerHTML =
+        '<strong>' + email + '</strong> 으로 재설정 링크를 발송했습니다.<br />' +
+        '메일이 도착하지 않으면 스팸함을 확인해 주세요.';
+    }
+  </script>
+  <script src="fullscreen.js"></script>
+</body>
+</html>

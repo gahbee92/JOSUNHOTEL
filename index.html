@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE WESTIN JOSUN SEOUL - Sales SYS.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body, #root { height: 100%; }
+    body { font-family: 'Noto Sans KR', sans-serif; background: #F8F7F4; -webkit-font-smoothing: antialiased; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.25); }
+    button { font-family: 'Noto Sans KR', sans-serif; }
+    input { font-family: 'Noto Sans KR', sans-serif; }
+  </style>
+
+  <template id="__bundler_thumbnail" data-bg-color="#0D1B34">
+    <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sidebar -->
+      <rect x="0" y="0" width="80" height="280" fill="#0D1B34"/>
+      <rect x="12" y="20" width="56" height="6" rx="3" fill="#C9A96E" opacity="0.9"/>
+      <rect x="12" y="32" width="40" height="4" rx="2" fill="#ffffff" opacity="0.3"/>
+      <rect x="8" y="56" width="64" height="8" rx="4" fill="#C9A96E" opacity="0.2"/>
+      <rect x="14" y="58" width="30" height="4" rx="2" fill="#C9A96E" opacity="0.8"/>
+      <rect x="14" y="72" width="36" height="4" rx="2" fill="#ffffff" opacity="0.25"/>
+      <rect x="14" y="84" width="32" height="4" rx="2" fill="#ffffff" opacity="0.25"/>
+      <rect x="14" y="96" width="38" height="4" rx="2" fill="#ffffff" opacity="0.25"/>
+      <rect x="14" y="108" width="28" height="4" rx="2" fill="#ffffff" opacity="0.25"/>
+      <!-- Main area -->
+      <rect x="80" y="0" width="320" height="280" fill="#F8F7F4"/>
+      <!-- Header -->
+      <rect x="92" y="14" width="160" height="8" rx="4" fill="#0D1B34" opacity="0.8"/>
+      <rect x="92" y="26" width="100" height="5" rx="2" fill="#0D1B34" opacity="0.3"/>
+      <!-- KPI cards -->
+      <rect x="92" y="46" width="68" height="44" rx="6" fill="#ffffff"/>
+      <rect x="100" y="54" width="30" height="3" rx="2" fill="#0D1B34" opacity="0.3"/>
+      <rect x="100" y="62" width="44" height="8" rx="3" fill="#0D1B34" opacity="0.7"/>
+      <rect x="100" y="74" width="24" height="3" rx="2" fill="#1E7F4E" opacity="0.7"/>
+      <rect x="168" y="46" width="68" height="44" rx="6" fill="#ffffff"/>
+      <rect x="176" y="54" width="30" height="3" rx="2" fill="#0D1B34" opacity="0.3"/>
+      <rect x="176" y="62" width="44" height="8" rx="3" fill="#0D1B34" opacity="0.7"/>
+      <rect x="176" y="74" width="24" height="3" rx="2" fill="#C9A96E" opacity="0.7"/>
+      <rect x="244" y="46" width="68" height="44" rx="6" fill="#ffffff"/>
+      <rect x="316" y="46" width="68" height="44" rx="6" fill="#ffffff"/>
+      <!-- Chart -->
+      <rect x="92" y="102" width="196" height="90" rx="6" fill="#ffffff"/>
+      <rect x="102" y="112" width="60" height="5" rx="2" fill="#0D1B34" opacity="0.6"/>
+      <rect x="102" y="142" width="8" height="30" rx="2" fill="#E8E3DB"/>
+      <rect x="116" y="130" width="8" height="42" rx="2" fill="#E8E3DB"/>
+      <rect x="130" y="135" width="8" height="37" rx="2" fill="#E8E3DB"/>
+      <rect x="144" y="120" width="8" height="52" rx="2" fill="#2A5298" opacity="0.7"/>
+      <rect x="158" y="128" width="8" height="44" rx="2" fill="#2A5298" opacity="0.7"/>
+      <rect x="172" y="115" width="8" height="57" rx="2" fill="#C9A96E"/>
+      <!-- Funnel -->
+      <rect x="296" y="102" width="88" height="90" rx="6" fill="#ffffff"/>
+      <rect x="304" y="112" width="50" height="4" rx="2" fill="#0D1B34" opacity="0.6"/>
+      <rect x="304" y="122" width="72" height="6" rx="3" fill="#1E3A6E" opacity="0.8"/>
+      <rect x="304" y="133" width="54" height="6" rx="3" fill="#2A5298" opacity="0.7"/>
+      <rect x="304" y="144" width="38" height="6" rx="3" fill="#4472CA" opacity="0.6"/>
+      <rect x="304" y="155" width="24" height="6" rx="3" fill="#C9A96E"/>
+      <!-- Gold accent line -->
+      <rect x="80" y="0" width="2" height="280" fill="#C9A96E" opacity="0.15"/>
+    </svg>
+  </template>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="components/sidebar.jsx"></script>
+  <script type="text/babel" src="components/dashboard.jsx"></script>
+  <script type="text/babel" src="components/proposals.jsx"></script>
+  <script type="text/babel" src="components/builder.jsx"></script>
+  <script type="text/babel" src="components/products.jsx"></script>
+  <script type="text/babel" src="components/customers.jsx"></script>
+  <script type="text/babel" src="components/analytics.jsx"></script>
+  <script type="text/babel" src="components/email.jsx"></script>
+  <script type="text/babel" src="components/extras.jsx"></script>
+  <script type="text/babel" src="components/admin.jsx"></script>
+  <script type="text/babel" src="components/quotation.jsx"></script>
+  <script type="text/babel" src="components/profile.jsx"></script>
+  <script type="text/babel" src="components/stickynotes.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+  <script src="fullscreen.js"></script>
+</body>
+</html>
